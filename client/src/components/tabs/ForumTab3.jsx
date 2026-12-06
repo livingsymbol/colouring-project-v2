@@ -1,3 +1,4 @@
+import { useUiText, serverOr } from "../../utils/uiText";
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 import { Image as ImageIcon, MessageCircle, X } from 'lucide-react';
@@ -18,6 +19,7 @@ export function ForumTab3() {
     const navigate = useNavigate();
 
     const { locale } = useLocale();
+    const ui = useUiText();
 
 
     useEffect(() => {
@@ -28,7 +30,7 @@ export function ForumTab3() {
                 setPosts(res.data);
             } catch (err) {
                 console.error(err);
-                toast.error("Failed to load posts");
+                toast.error(ui("loadPostsFailed"));
             } finally {
                 setLoading(false);
             }
@@ -65,7 +67,7 @@ export function ForumTab3() {
 
     const handlePostSubmit = async () => {
         if (!newPost.content && !newPost.image) {
-            toast.error("You must provide content or an image.");
+            toast.error(ui("needContent"));
             return;
         }
 
@@ -85,7 +87,7 @@ export function ForumTab3() {
                 }
             );
 
-            toast.success(res.data.message || "Post submitted for review!");
+            toast.success(serverOr(locale, res.data.message, "postSubmitted"));
             setShowCreate(false);
             setNewPost({ title: '', content: '', imageUrl: null });
             setPreviewUrl(null);
@@ -94,7 +96,7 @@ export function ForumTab3() {
             setPosts(updated.data);
         } catch (err) {
             console.error(err);
-            toast.error(err.response?.data?.message || "Failed to create post");
+            toast.error(serverOr(locale, err.response?.data?.message, "createPostFailed"));
         } finally {
             setIsPosting(false);
         }
@@ -110,12 +112,12 @@ export function ForumTab3() {
 
             <br />
             <div className="flex justify-between items-center mb-8 md:mb-16 border-b-2 p-2">
-                <h1 className="text-xl sm:text-3xl font-bold text-[#404040]">Forum</h1>
+                <h1 className="text-xl sm:text-3xl font-bold text-[#404040]">{ui("forum")}</h1>
                 <button
                     onClick={() => setShowCreate((prev) => !prev)}
                     className="bg-[#c7b73a] text-black border-2 font-bold p-2 rounded-lg shadow hover:bg-[#c7b63ada] hover:-translate-y-1 duration-200 transition-all"
                 >
-                    {showCreate ? "Cancel" : "+ Create Post"}
+                    {showCreate ? ui("cancel") : ui("createPost")}
                 </button>
             </div>
 
@@ -128,16 +130,14 @@ export function ForumTab3() {
                     <input
                         type="text"
                         className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-[#404040]"
-                        placeholder="Title"
+                        placeholder={ui("title")}
                         value={newPost.title}
                         onChange={(e) => setNewPost({ ...newPost, title: e.target.value })}
                     />
                     <textarea
                         className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-[#404040]"
                         rows={4}
-                        placeholder="Your Post
-Your signature / nickname
-                        "
+                        placeholder={ui("postPlaceholder")}
                         value={newPost.content}
                         onChange={(e) => setNewPost({ ...newPost, content: e.target.value })}
                     />
@@ -162,7 +162,7 @@ Your signature / nickname
                     <div className="flex justify-between items-center">
                         <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-600">
                             <ImageIcon size={20} />
-                            <span>Select Image</span>
+                            <span>{ui("selectImage")}</span>
                             <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
                         </label>
                         <button
@@ -173,10 +173,10 @@ Your signature / nickname
                             {isPosting ? (
                                 <>
                                     <Loader2 className="animate-spin" size={16} />
-                                    Posting...
+                                    {ui("posting")}
                                 </>
                             ) : (
-                                "Post"
+                                ui("post")
                             )}
                         </button>
 
@@ -187,7 +187,7 @@ Your signature / nickname
             {loading ? (
                 <div className="flex justify-center items-center gap-x-4">
                     <Loader2 className="animate-spin text-[#404040]" size={32} />
-                    Loading...
+                    {ui("loading")}
                 </div>
             ) : (<div className="space-y-4">
                 {posts.map((post) => (
@@ -237,7 +237,7 @@ Your signature / nickname
                                 onClick={() => navigate(`/forum/post/${post._id}`)}
                                 className="inline-flex p-1 items-center gap-2 text-sm hover:-translate-y-1 transition-all duration-200 hover:bg-[#c7b63ada] font-medium bg-[#c7b73a] border-2 rounded-md text-black"
                             >
-                                <MessageCircle size={16} /> Comment
+                                <MessageCircle size={16} /> {ui("comment")}
                             </button>
                         </div>
                     </div>
@@ -259,6 +259,7 @@ export default function ForumAndColouringTab3() {
     const navigate = useNavigate();
 
     const { locale } = useLocale();
+    const ui = useUiText();
 
 
     useEffect(() => {
@@ -269,7 +270,7 @@ export default function ForumAndColouringTab3() {
                 setPosts(res.data);
             } catch (err) {
                 console.error(err);
-                toast.error("Failed to load posts");
+                toast.error(ui("loadPostsFailed"));
             } finally {
                 setLoading(false);
             }
@@ -306,7 +307,7 @@ export default function ForumAndColouringTab3() {
 
     const handlePostSubmit = async () => {
         if (!newPost.content && !newPost.image) {
-            toast.error("You must provide content or an image.");
+            toast.error(ui("needContent"));
             return;
         }
 
@@ -326,7 +327,7 @@ export default function ForumAndColouringTab3() {
                 }
             );
 
-            toast.success(res.data.message || "Post submitted for review!");
+            toast.success(serverOr(locale, res.data.message, "postSubmitted"));
             setShowCreate(false);
             setNewPost({ title: '', content: '', image: null });
             setPreviewUrl(null);
@@ -335,7 +336,7 @@ export default function ForumAndColouringTab3() {
             setPosts(updated.data);
         } catch (err) {
             console.error(err);
-            toast.error(err.response?.data?.message || "Failed to create post");
+            toast.error(serverOr(locale, err.response?.data?.message, "createPostFailed"));
         } finally {
             setIsPosting(false);
         }
@@ -344,12 +345,12 @@ export default function ForumAndColouringTab3() {
     return (
         <div className="p-4 sm:p-6 md:p-8 max-w-3xl mx-auto">
             <div className="flex justify-between items-center mb-8 md:mb-16 border-b-2 p-2">
-                <h1 className="text-xl sm:text-3xl font-bold text-[#404040]">Forum</h1>
+                <h1 className="text-xl sm:text-3xl font-bold text-[#404040]">{ui("forum")}</h1>
                 <button
                     onClick={() => setShowCreate((prev) => !prev)}
                     className="bg-[#c7b73a] text-black border-2 font-bold p-2 rounded-lg shadow hover:bg-[#c7b63ada] hover:-translate-y-1 duration-200 transition-all"
                 >
-                    {showCreate ? "Cancel" : "+ Create Post"}
+                    {showCreate ? ui("cancel") : ui("createPost")}
                 </button>
             </div>
 
@@ -362,16 +363,14 @@ export default function ForumAndColouringTab3() {
                     <input
                         type="text"
                         className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-[#404040]"
-                        placeholder="Title"
+                        placeholder={ui("title")}
                         value={newPost.title}
                         onChange={(e) => setNewPost({ ...newPost, title: e.target.value })}
                     />
                     <textarea
                         className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-[#404040]"
                         rows={4}
-                        placeholder="Your Post
-Your signature / nickname
-                        "
+                        placeholder={ui("postPlaceholder")}
                         value={newPost.content}
                         onChange={(e) => setNewPost({ ...newPost, content: e.target.value })}
                     />
@@ -396,7 +395,7 @@ Your signature / nickname
                     <div className="flex justify-between items-center">
                         <label className="flex items-center gap-2 cursor-pointer text-sm text-gray-600">
                             <ImageIcon size={20} />
-                            <span>Select Image</span>
+                            <span>{ui("selectImage")}</span>
                             <input type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
                         </label>
                         <button
@@ -407,10 +406,10 @@ Your signature / nickname
                             {isPosting ? (
                                 <>
                                     <Loader2 className="animate-spin" size={16} />
-                                    Posting...
+                                    {ui("posting")}
                                 </>
                             ) : (
-                                "Post"
+                                ui("post")
                             )}
                         </button>
 
@@ -421,7 +420,7 @@ Your signature / nickname
             {loading ? (
                 <div className="flex justify-center items-center gap-x-4">
                     <Loader2 className="animate-spin text-[#404040]" size={32} />
-                    Loading...
+                    {ui("loading")}
                 </div>
             ) : (<div className="space-y-4">
                 {posts.map((post) => (
@@ -471,7 +470,7 @@ Your signature / nickname
                                 onClick={() => navigate(`/forum/post/${post._id}`)}
                                 className="inline-flex p-1 items-center gap-2 text-sm hover:-translate-y-1 transition-all duration-200 hover:bg-[#c7b63ada] font-medium bg-[#c7b73a] border-2 rounded-md text-black"
                             >
-                                <MessageCircle size={16} /> Comment
+                                <MessageCircle size={16} /> {ui("comment")}
                             </button>
                         </div>
                     </div>

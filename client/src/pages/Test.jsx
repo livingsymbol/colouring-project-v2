@@ -4,6 +4,7 @@ import { useLocale } from "../context/LocaleContext";
 import Heading from "../components/Heading";
 import { Loader2 } from "lucide-react";
 import Tabs from "../components/Tabs";
+import { useUiText } from "../utils/uiText";
 import ResolveCustomTabContent from "../components/ResolveCustomTabContent";
 
 function Renderer({ content, hasCustomTabContent = false, customTabKey = null }) {
@@ -28,20 +29,21 @@ export default function Test() {
 
     const { locale } = useLocale();
     const { page, loading, error } = useGetContent(slug, locale);
+    const ui = useUiText();
 
     if (loading) {
         return (
             <div className="flex justify-center items-center gap-x-4">
                 <Loader2 className="animate-spin text-[#404040]" size={32} />
-                Loading...
+                {ui("loading")}
             </div>
         );
     }
 
-    if (error) return <p>Error: {error}</p>;
+    if (error) return <p>{ui("error")} {error === "Page not found" ? ui("pageNotFound") : error}</p>;
 
     if (!page) {
-        return <p>Page not found</p>;
+        return <p>{ui("pageNotFound")}</p>;
     }
 
     if (!page.tabs || !Array.isArray(page.tabs)) {

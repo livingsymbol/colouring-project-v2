@@ -1,3 +1,4 @@
+import { useUiText } from "../utils/uiText";
 import { generateHTML } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
 import TextAlign from '@tiptap/extension-text-align'
@@ -9,8 +10,9 @@ import ListItem from '@tiptap/extension-list-item'
 import OrderedList from '@tiptap/extension-ordered-list'
 
 export default function RichTextRenderer({ content }) {
+    const ui = useUiText();
     if (!content || typeof content !== 'object') {
-        return <p className="text-gray-400 italic">No content available</p>
+        return <p className="text-gray-400 italic">{ui("noContent")}</p>
     }
 
     const parsedContent = typeof content === 'string' ? JSON.parse(content) : content;

@@ -3,10 +3,14 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import dayjs from 'dayjs';
 import { Loader2, Trash2 } from 'lucide-react';
-import { jwtDecode } from 'jwt-decode'; 
+import { jwtDecode } from 'jwt-decode';
+import { useLocale } from '../context/LocaleContext';
+import { useUiText, serverOr } from '../utils/uiText';
 
 export default function Post() {
     const { id } = useParams();
+    const { locale } = useLocale();
+    const ui = useUiText();
     const [post, setPost] = useState(null);
     const [commentInput, setCommentInput] = useState('');
     const [comments, setComments] = useState([]);
@@ -59,7 +63,7 @@ export default function Post() {
             setCommentInput('');
             fetchPostandComments();
         } catch (err) {
-            alert(err.response?.data?.message || 'Error submitting comment');
+            alert(serverOr(locale, err.response?.data?.message, 'commentError'));
         } finally {
             setCommentLoading(false);
         }
@@ -76,7 +80,7 @@ export default function Post() {
             setReplyInputs((prev) => ({ ...prev, [commentId]: '' }));
             fetchPostandComments();
         } catch (err) {
-            alert(err.response?.data?.message || 'Error submitting reply');
+            alert(serverOr(locale, err.response?.data?.message, 'replyError'));
         } finally {
             setReplyLoading((prev) => ({ ...prev, [commentId]: false }));
         }
@@ -90,7 +94,7 @@ export default function Post() {
             });
             fetchPostandComments();
         } catch (err) {
-            alert(err.response?.data?.message || 'Error deleting comment');
+            alert(serverOr(locale, err.response?.data?.message, 'deleteError'));
         }
     };
 
@@ -135,11 +139,11 @@ export default function Post() {
 
                         {/* Add Comment */}
                         <div className="border-t pt-8 space-y-4">
-                            <h2 className="text-2xl font-semibold text-gray-800">Leave a Comment</h2>
+                            <h2 className="text-2xl font-semibold text-gray-800">{ui('leaveComment')}</h2>
                             <div className="bg-gray-50 border border-gray-300 rounded-xl shadow-sm p-4 space-y-3">
                                 <textarea
                                     className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm resize-none min-h-[100px] bg-white"
-                                    placeholder="Write your comment here..."
+                                    placeholder={ui('commentPlaceholder')}
                                     rows={4}
                                     value={commentInput}
                                     onChange={(e) => setCommentInput(e.target.value)}
@@ -153,10 +157,10 @@ export default function Post() {
                                         {commentLoading ? (
                                             <>
                                                 <Loader2 className="animate-spin" size={16} />
-                                                Posting...
+                                                {ui('posting')}
                                             </>
                                         ) : (
-                                            "Post Comment"
+                                            ui('postComment')
                                         )}
                                     </button>
                                 </div>
@@ -165,10 +169,10 @@ export default function Post() {
 
                         {/* Comments */}
                         <div className="space-y-6 p-2 md:p-6 border-t bg-gray-100 rounded-xl">
-                            <h2 className="text-2xl font-semibold mb-4 text-gray-800">Comments</h2>
+                            <h2 className="text-2xl font-semibold mb-4 text-gray-800">{ui('comments')}</h2>
 
                             {comments.length === 0 ? (
-                                <p className="text-gray-500">No comments yet. Be the first to comment!</p>
+                                <p className="text-gray-500">{ui('noComments')}</p>
                             ) : (
                                 comments.map((comment) => (
                                     <div key={comment._id} className="bg-white border border-gray-200 rounded-xl p-4 space-y-4 shadow-sm">
@@ -183,7 +187,7 @@ export default function Post() {
                                                     <button
                                                         onClick={() => handleDeleteComment(comment._id)}
                                                         className="p-2 rounded bg-red-200 text-red-600 hover:text-red-800"
-                                                        title="Delete comment"
+                                                        title={ui('deleteComment')}
                                                     >
                                                         <Trash2 size={16} />
                                                     </button>
@@ -209,7 +213,7 @@ export default function Post() {
                                                                     <button
                                                                         onClick={() => handleDeleteComment(reply._id)}
                                                                         className="p-2 rounded bg-red-200 text-red-600 hover:text-red-800"
-                                                                        title="Delete reply"
+                                                                        title={ui('deleteReply')}
                                                                     >
                                                                         <Trash2 size={14} />
                                                                     </button>
@@ -233,7 +237,7 @@ export default function Post() {
                                                 }
                                                 className="text-sm text-blue-600 hover:underline"
                                             >
-                                                {replyInputs[comment._id] === undefined ? 'Reply' : 'Cancel'}
+                                                {replyInputs[comment._id] === undefined ? ui('reply') : ui('cancel')}
                                             </button>
                                         </div>
 
@@ -243,7 +247,7 @@ export default function Post() {
                                                 <textarea
                                                     className="w-full border border-gray-300 rounded-md p-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400 resize-none min-h-[80px] bg-white"
                                                     rows={2}
-                                                    placeholder="Reply to this comment..."
+                                                    placeholder={ui('replyPlaceholder')}
                                                     value={replyInputs[comment._id]}
                                                     onChange={(e) =>
                                                         setReplyInputs((prev) => ({
@@ -261,10 +265,10 @@ export default function Post() {
                                                         {replyLoading[comment._id] ? (
                                                             <>
                                                                 <Loader2 className="animate-spin" size={14} />
-                                                                Replying...
+                                                                {ui('replying')}
                                                             </>
                                                         ) : (
-                                                            "Submit Reply"
+                                                            ui('submitReply')
                                                         )}
                                                     </button>
                                                 </div>

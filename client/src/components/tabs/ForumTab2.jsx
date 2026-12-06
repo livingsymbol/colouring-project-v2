@@ -1,3 +1,4 @@
+import { useUiText } from "../../utils/uiText";
 import { useEffect, useState } from "react";
 import { useLocale } from "../../context/LocaleContext";
 import Paragraph from "../Paragraph";
@@ -7,6 +8,7 @@ import { Loader2 } from "lucide-react";
 
 export function ForumTab2() {
     const { locale } = useLocale();
+    const ui = useUiText();
     const tabName = "Gallery images harmonized";
 
     const [approvedImages, setApprovedImages] = useState([]);
@@ -24,7 +26,7 @@ export function ForumTab2() {
                 setLoading(false)
             } catch (err) {
                 console.error(err);
-                toast.error("Failed to fetch approved images");
+                toast.error(ui("fetchImagesFailed"));
             }
         };
         fetchApprovedImages();
@@ -54,7 +56,7 @@ export function ForumTab2() {
                                             {(() => {
                                                 try {
                                                     const user = JSON.parse(localStorage.getItem("user"));
-                                                    return user?.username === img.author.username ? "You" : `@${img.author.username}`;
+                                                    return user?.username === img.author.username ? ui("you") : `@${img.author.username}`;
                                                 } catch {
                                                     return `@${img.author.username}`;
                                                 }
@@ -95,6 +97,7 @@ export function ForumTab2() {
 
 export default function ForumAndColouringTab2() {
     const { locale } = useLocale();
+    const ui = useUiText();
     const tabName = "Gallery images harmonized";
 
     const [approvedImages, setApprovedImages] = useState([]);
@@ -112,7 +115,7 @@ export default function ForumAndColouringTab2() {
                 setLoading(false)
             } catch (err) {
                 console.error(err);
-                toast.error("Failed to fetch approved images");
+                toast.error(ui("fetchImagesFailed"));
             }
         };
         fetchApprovedImages();
@@ -134,7 +137,7 @@ export default function ForumAndColouringTab2() {
                                             {(() => {
                                                 try {
                                                     const user = JSON.parse(localStorage.getItem("user"));
-                                                    return user?.username === img.author.username ? "You" : `@${img.author.username}`;
+                                                    return user?.username === img.author.username ? ui("you") : `@${img.author.username}`;
                                                 } catch {
                                                     return `@${img.author.username}`;
                                                 }

@@ -1,8 +1,10 @@
 import Heading from '../components/Heading'
+import { useUiText } from '../utils/uiText'
 
 export default function NotFound() {
+    const ui = useUiText();
     return (<div className='min-h-screen bg-gradient flex items-center justify-center'>
-        <Heading>404 - Not Found</Heading>
+        <Heading>{ui('notFound404')}</Heading>
     </div>
     )
 }

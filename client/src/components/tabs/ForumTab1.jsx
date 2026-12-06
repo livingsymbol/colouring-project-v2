@@ -1,3 +1,4 @@
+import { useUiText } from "../../utils/uiText";
 import { useEffect, useState } from "react";
 import { useLocale } from "../../context/LocaleContext";
 import Paragraph from "../Paragraph";
@@ -50,6 +51,7 @@ const forumTab1Translations = {
 
 export function ForumTab1() {
     const { locale } = useLocale();
+    const ui = useUiText();
     const t = forumTab1Translations[locale] || forumTab1Translations.en;
     const tabName = "Your own colourings";
 
@@ -74,7 +76,7 @@ export function ForumTab1() {
                 setLoading(false)
             } catch (err) {
                 console.error(err);
-                toast.error("Failed to fetch approved images");
+                toast.error(ui("fetchImagesFailed"));
             }
         };
         fetchApprovedImages();
@@ -209,7 +211,7 @@ export function ForumTab1() {
                                                 {(() => {
                                                     try {
                                                         const user = JSON.parse(localStorage.getItem("user"));
-                                                        return user?.username === img.author.username ? "You" : `@${img.author.username}`;
+                                                        return user?.username === img.author.username ? ui("you") : `@${img.author.username}`;
                                                     } catch {
                                                         return `@${img.author.username}`;
                                                     }
@@ -250,6 +252,7 @@ export function ForumTab1() {
 
 export default function ForumAndColouringTab1() {
     const { locale } = useLocale();
+    const ui = useUiText();
     const t = forumTab1Translations[locale] || forumTab1Translations.en;
     const tabName = "Your own colourings";
 
@@ -274,7 +277,7 @@ export default function ForumAndColouringTab1() {
                 setLoading(false)
             } catch (err) {
                 console.error(err);
-                toast.error("Failed to fetch approved images");
+                toast.error(ui("fetchImagesFailed"));
             }
         };
         fetchApprovedImages();
@@ -407,7 +410,7 @@ export default function ForumAndColouringTab1() {
                                                 {(() => {
                                                     try {
                                                         const user = JSON.parse(localStorage.getItem("user"));
-                                                        return user?.username === img.author.username ? "You" : `@${img.author.username}`;
+                                                        return user?.username === img.author.username ? ui("you") : `@${img.author.username}`;
                                                     } catch {
                                                         return `@${img.author.username}`;
                                                     }

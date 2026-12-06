@@ -14,7 +14,7 @@ export default function IlluminationsController({ count, setCount, colorIndex, s
         ru: {
             illumination: "Подсветка символа",
             silver: "Серебряный",
-            none: "Начало",
+            none: "Нет",
             gold: "Золотой",
             density: "Интенсивность освещения",
             min: "Мин",

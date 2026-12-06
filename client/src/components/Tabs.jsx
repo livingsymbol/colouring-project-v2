@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useUiText } from "../utils/uiText";
 
 export default function Tabs({ items }) {
+    const ui = useUiText();
     const [activeIndex, setActiveIndex] = useState(0);
     const location = window.location.pathname;
     const tabRefs = useRef([]);
@@ -60,12 +62,12 @@ export default function Tabs({ items }) {
                     (!colouring1 && !colouring2) ||
                     (colouring1.score <= 70 && colouring2.score <= 70)
                 ) {
-                    toast.error("Score above 70% on either Colouring 1 or Colouring 2 to proceed further");
+                    toast.error(ui("scoreNeeded"));
                     return;
                 }
             } catch (err) {
                 console.error("Error checking scorecard:", err);
-                toast.error("Invalid score data.");
+                toast.error(ui("invalidScore"));
                 return;
             }
         }
