@@ -117,7 +117,7 @@ export default function FindingTab4({ content }) {
 
                         {/* Responsive YouTube embed */}
                         <iframe
-                            src="https://www.youtube.com/embed/VPVPw4rx2VA?autoplay=1"
+                            src="https://www.youtube.com/embed/skiHdjJ6Xwc?autoplay=1"
                             title="YouTube video"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen
@@ -235,7 +235,7 @@ export default function FindingTab4({ content }) {
 
                         {/* Responsive YouTube embed */}
                         <iframe
-                            src="https://www.youtube.com/embed/VPVPw4rx2VA?autoplay=1"
+                            src="https://www.youtube.com/embed/skiHdjJ6Xwc?autoplay=1"
                             title="YouTube video"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen
